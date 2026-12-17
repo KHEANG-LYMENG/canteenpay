@@ -1,5 +1,7 @@
-// Wallet.java
+// Wallet.java  (Lab-02 build)
 package edu.itc.canteen.core;
+
+import edu.umd.cs.findbugs.annotations.CheckReturnValue;
 
 /**
  * The prepaid balance of a card, in whole riel. All operations are atomic: the kiosk and the app may
@@ -27,6 +29,7 @@ public final class Wallet {
     }
 
     /** Takes amount when the balance covers it. Returns false (and changes nothing) otherwise. */
+    @CheckReturnValue
     public synchronized boolean charge(long amount) {
         if (amount < 0) throw new IllegalArgumentException("amount must not be negative");
         if (balance < amount) return false;

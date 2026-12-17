@@ -1,4 +1,4 @@
-// RefundPolicy.java
+// RefundPolicy.java  (Lab-02 build)
 package edu.itc.canteen.core;
 
 import java.time.Duration;
