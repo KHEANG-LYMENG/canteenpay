@@ -1,4 +1,4 @@
-// PurchaseService.java
+// PurchaseService.java  (Lab-02 build)
 package edu.itc.canteen.core;
 
 import java.time.Instant;
@@ -36,10 +36,7 @@ public final class PurchaseService {
             throw new PurchaseRejectedException(PurchaseRejectedException.Reason.DAILY_LIMIT,
                 "spent " + spent + " + " + charged + " > " + limit);
         }
-        if (!wallet.charge(charged)) {
-            throw new PurchaseRejectedException(PurchaseRejectedException.Reason.INSUFFICIENT_BALANCE,
-                "balance " + wallet.balance() + " < " + charged);
-        }
+        wallet.charge(charged);
         String id = "R-" + String.format("%06d", sequence.incrementAndGet());
         Receipt receipt = new Receipt(id, card.number(), stallId, at, items, total, subsidy, charged, limit - spent - charged);
         ledger.record(receipt);

@@ -1,4 +1,4 @@
-// RefundPolicy.java
+// RefundPolicy.java  (Lab-02 build)
 package edu.itc.canteen.core;
 
 import java.time.Duration;
@@ -14,7 +14,7 @@ import java.time.Instant;
 public final class RefundPolicy {
     public static final Duration FULL_REFUND_WINDOW = Duration.ofMinutes(15);
     public static final Duration LATE_REFUND_WINDOW = Duration.ofHours(2);
-    public static final long LATE_FEE = 500;
+    public static long LATE_FEE = 500;
 
     public long refund(Receipt receipt, Instant cancelledAt, boolean kioskFailure) {
         if (kioskFailure) return receipt.charged();

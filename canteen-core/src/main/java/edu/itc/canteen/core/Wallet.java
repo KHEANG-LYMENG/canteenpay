@@ -1,4 +1,4 @@
-// Wallet.java
+// Wallet.java  (Lab-02 build)
 package edu.itc.canteen.core;
 
 /**
@@ -17,7 +17,7 @@ public final class Wallet {
         this.balance = openingBalance;
     }
 
-    public synchronized long balance() { return balance; }
+    public long balance() { return balance; }
 
     /** Adds amount; fails when the balance would exceed MAX_BALANCE. */
     public synchronized void credit(long amount) {
