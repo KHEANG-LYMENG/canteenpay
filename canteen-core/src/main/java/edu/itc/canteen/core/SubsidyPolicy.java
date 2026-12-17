@@ -35,6 +35,7 @@ public final class SubsidyPolicy {
         for (Item item : items) {
             if (item.category() == Category.MEAL) { meal = item; break; }
         }
+        if (meal == null) return 0;
         return Math.min(meal.price(), SUBSIDY_CAP);
     }
 }
