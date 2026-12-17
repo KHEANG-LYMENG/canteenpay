@@ -37,4 +37,4 @@ Pair: KHEANG Lymeng (KHEANG-LYMENG), NAT Chamnan (NatChamnan)
 | Task                                  | Student       | Commit(s)                                                       |
 | ------------------------------------- | ------------- | --------------------------------------------------------------- |
 | Setup, Task 1, Task 3, Task 4, Task 5 | KHEANG Lymeng | `5a96265`, `ba1b9ce`, `5d6d818`, `1faa4f2`, `fd16f8d` |
-| Task 2, Task 5                        | NAT Chamnan   | `ed09ffb`                                                     |
+| Task 2                                | NAT Chamnan   | `ed09ffb`                                                     |
