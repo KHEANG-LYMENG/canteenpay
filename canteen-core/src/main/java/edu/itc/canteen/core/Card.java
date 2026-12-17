@@ -1,6 +1,7 @@
 // Card.java
 package edu.itc.canteen.core;
 
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.time.LocalDate;
 
 /**
@@ -53,6 +54,8 @@ public final class Card {
      * Checks the PIN of an ACTIVE card. A wrong PIN counts an attempt; the third wrong attempt in a row
      * blocks the card. A correct PIN resets the counter. An expired card is moved to EXPIRED and rejected.
      */
+    @SuppressFBWarnings(value = "UWF_FIELD_NOT_INITIALIZED_IN_CONSTRUCTOR",
+        justification = "verifyPin requires CardState.ACTIVE, reachable only via activate() or unblock(), both of which set pin")
     public boolean verifyPin(String attempt, LocalDate today) {
         expireIfDue(today);
         if (state == CardState.EXPIRED) return false;
